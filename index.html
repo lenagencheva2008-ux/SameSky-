@@ -136,9 +136,11 @@ function draw(){
 }
 function screen(t,s){bgMenu();g.textAlign='center';g.fillStyle='#fff';g.shadowColor='#ff7ac6';g.shadowBlur=20;g.font='bold 52px sans-serif';g.fillText(t,480,230);g.shadowBlur=0;g.font='20px sans-serif';g.fillStyle='#ffb3e0';g.fillText(s,480,290);g.fillStyle='#d9c2ff';g.font='15px sans-serif';g.fillText('Стрелки / A D W — ходить и прыгать · на телефоне — кнопки внизу',480,350);g.textAlign='left'}
 function bgMenu(){tick++;lv=lv||LV[0];bg()}
-(function loop(){
- if(state=="play"&&!paused){update();draw()}
- else if(state=="play")draw();
+let last=0,acc=0;
+(function loop(now){
+ now=now||0;acc=Math.min(acc+now-last,100);last=now;
+ if(state=="play"&&!paused){while(acc>=16.67&&state=="play"){update();acc-=16.67}draw()}
+ else if(state=="play"){acc=0;draw()}
  else if(state=="menu"){lv=LV[0];screen("Same Sky — Two Worlds","Нажми любую клавишу или коснись экрана ♥")}
  else if(state=="end"){screen("Home is where you are 💗","Вы нашли друг друга. Нажми, чтобы сыграть снова")}
  requestAnimationFrame(loop)})();
